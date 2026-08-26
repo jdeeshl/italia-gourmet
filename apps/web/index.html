@@ -156,6 +156,7 @@
   footer{border-top:1px solid var(--line);padding:56px 0 36px;background:rgba(0,0,0,.28)}
   .foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
   .foot-blurb{color:var(--veil);font-size:14px;max-width:36ch;margin-top:10px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:12px 22px;color:var(--dim);font-size:14px}
   .foot a{color:var(--dim)}
   .foot a:hover{color:var(--cream)}
   .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -167,29 +168,91 @@
   .lb .x{position:absolute;top:16px;right:20px;background:transparent;border:0;color:var(--cream);font-size:28px;cursor:pointer}
 
   @media(max-width:980px){
+    .wrap{padding:0 22px}
     .prov-in{grid-template-columns:1fr 1fr}
-    .prov-in div{border-bottom:1px solid var(--line)}
+    .prov-in div{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+    .prov-in div:nth-child(2n){border-right:none}
+    .prov-in div:nth-last-child(-n+2){border-bottom:none}
     .masonry{grid-template-columns:1fr 1fr}
     .films{grid-template-columns:1fr 1fr}
     .split,.split-3,.story,.contact,.lanes{grid-template-columns:1fr}
-    .sede{min-height:420px}
-    .sede .body{background:linear-gradient(180deg,transparent,rgba(10,8,6,.92))}
+    .sede{min-height:480px}
+    .sede .body{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:72px 28px 28px;background:linear-gradient(180deg,transparent,rgba(10,8,6,.94) 48%)}
     .story-art{min-height:380px}
     .panel{min-height:380px}
   }
   @media(max-width:720px){
     .nav-right .btn{display:none}
-    .nav-in{height:auto;min-height:64px;padding:8px 0}
-    .ann{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nav-in{height:auto;min-height:60px;padding:10px 0}
+    .ann{white-space:normal;letter-spacing:.05em;line-height:1.45;padding:8px 14px}
   }
   @media(max-width:640px){
+    .wrap{padding:0 18px}
     .nav-links{display:none}
-    .facts{grid-template-columns:1fr}
-    .films{grid-template-columns:1fr 1fr}
-    .hero{min-height:86vh}
-    .hero-bg{object-position:center 18%}
+    .brand{gap:8px}
+    .brand .mk{width:28px;height:28px}
     .brand .wm{font-size:18px}
-    .lang button{padding:7px 7px;letter-spacing:.04em}
+    .brand .wm small{letter-spacing:.22em;font-size:8px}
+    .lang button{padding:8px 8px;letter-spacing:.04em;min-width:36px;min-height:36px}
+
+    .hero{min-height:0}
+    .hero-bg{object-position:center 18%}
+    .hero-in{padding:32px 0 36px}
+    .hero h1{font-size:clamp(32px,8.6vw,42px);line-height:1.05}
+    .hero .sub{font-size:16px;margin-top:16px}
+    .hero-cta{flex-direction:column;margin-top:22px;gap:10px}
+    .hero-cta .btn{width:100%;justify-content:center;padding:13px 16px}
+    .stamp{margin-top:20px;letter-spacing:.1em;font-size:9px;flex-wrap:wrap;max-width:100%}
+
+    .prov-in .v{font-size:20px}
+    .prov-in .l{font-size:9px;letter-spacing:.08em}
+    .prov-in div{padding:16px 12px}
+
+    section{padding:56px 0;scroll-margin-top:72px}
+    .sec-head h2{font-size:clamp(26px,7.2vw,34px)}
+    .sec-head p{font-size:16px;margin-top:12px}
+
+    .filters{margin:22px 0 16px;gap:8px}
+    .chip{padding:9px 12px;font-size:10px;letter-spacing:.08em}
+    .masonry{grid-template-columns:1fr;gap:14px}
+    .cap{font-size:12px;padding:32px 14px 14px}
+
+    .split{gap:14px;margin-top:16px}
+    .panel{min-height:340px}
+    .panel h3{font-size:26px}
+    .panel .body{padding:22px 18px}
+    .panel p{font-size:15px}
+
+    .films{gap:10px;margin-top:24px}
+    .film .flab{font-size:8px;letter-spacing:.06em;max-width:calc(100% - 16px);white-space:normal;line-height:1.3}
+    .film .play{padding:8px 10px}
+
+    .story{gap:22px}
+    .story-art{min-height:300px}
+    .pull{font-size:20px;padding-left:14px;margin:18px 0}
+
+    .lanes{gap:14px;margin-top:28px}
+    .lane{padding:26px 22px 24px}
+    .lane h3{font-size:28px;margin-top:10px}
+
+    .sede{min-height:72vh;margin-top:20px}
+    .sede .body{padding:80px 18px 22px}
+    .sede h2{font-size:clamp(24px,7vw,32px)}
+
+    #contatti{padding-top:56px;padding-bottom:64px}
+    .contact{gap:20px;margin-top:24px}
+    .fact{padding:16px 18px}
+    .fact .val{font-size:20px}
+    .card-form{padding:24px 18px 22px}
+    .fields{gap:14px;margin-top:16px}
+    .fields input,.fields select,textarea{font-size:16px;padding:13px 14px}
+    .need label{padding:10px 12px;font-size:14px}
+
+    footer{padding:36px 0 24px}
+    .foot{flex-direction:column;gap:18px}
+    .legal{margin-top:24px;flex-direction:column;gap:8px}
+    .lb{padding:10px}
+    .lb p{padding:0 12px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -405,7 +468,7 @@
         <span class="wm serif" style="font-size:22px">Italia Gourmet</span>
         <p class="foot-blurb" data-i="footBlurb">Casa di commercio del tartufo nero. Fresco e congelato, da Brescia al mondo.</p>
       </div>
-      <div style="display:flex;gap:28px;color:var(--dim);font-size:14px">
+      <div class="foot-links">
         <a href="#magazzino" data-i="navMag">Magazzino</a>
         <a href="#sede" data-i="navSede">Sede</a>
         <a href="#storia" data-i="navStory">Storia</a>
