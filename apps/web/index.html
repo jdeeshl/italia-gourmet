@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Italia Gourmet — Tartufo nero, da Brescia al mondo</title>
+<meta name="description" content="Italia Gourmet, Brescia. Acquistiamo e vendiamo tartufo nero fresco e congelato in tutto il mondo. Anni di esperienza al servizio delle migliori aziende europee." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3CradialGradient id=%27g%27 cx=%2740%25%27 cy=%2735%25%27%3E%3Cstop offset=%270%27 stop-color=%27%235a4326%27/%3E%3Cstop offset=%271%27 stop-color=%27%23140d07%27/%3E%3C/radialGradient%3E%3Cpath d=%27M50 8C70 8 92 26 92 52 92 78 72 94 50 94 26 94 8 74 8 50 8 24 30 8 50 8Z%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&amp;f[]=supreme@400,500&amp;display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --soil:#120e0a;
+    --soil-2:#1a140e;
+    --panel:#241b13;
+    --line:#3a2d20;
+    --line-2:#4a3a28;
+    --cream:#F3E7D0;
+    --dim:#C9B89A;
+    --veil:#A8947499;
+    --faint:#8B7A5D;
+    --gold:#C6A052;
+    --gold-2:#E5C67E;
+    --ice:#8AA3A8;
+    --disp:'Zodiak',Georgia,'Times New Roman',serif;
+    --body:'Supreme',system-ui,sans-serif;
+    --mono:'Spline Sans Mono',ui-monospace,monospace;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--soil);color:var(--cream);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img,video{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  ::selection{background:rgba(198,160,82,.3);color:#fff}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .serif{font-family:var(--disp)}
+  .gold{color:var(--gold)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .hairline{height:1px;background:linear-gradient(90deg,var(--gold),transparent);width:56px;margin-bottom:2px}
+
+  .ann{background:#0c0907;border-bottom:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);padding:9px 16px}
+  .ann b{color:var(--cream);font-weight:500}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(18,14,10,.82);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:32px;height:32px;flex:none}
+  .brand .wm{font-family:var(--disp);font-weight:500;font-size:21px;letter-spacing:.01em;line-height:1}
+  .brand .wm small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-top:4px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--dim)}
+  .nav-links a:hover{color:var(--cream)}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:11px;letter-spacing:.08em;flex:none}
+  .lang button{background:transparent;border:0;color:var(--faint);padding:7px 9px;cursor:pointer}
+  .lang button.on{background:var(--gold);color:#1c1206}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;
+       padding:11px 20px;border-radius:9px;cursor:pointer;border:1px solid transparent;transition:.18s;white-space:nowrap;background:transparent;color:var(--cream)}
+  .btn-gold{color:#1c1206;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 12px 34px -14px rgba(198,160,82,.5)}
+  .btn-gold:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn-line{border-color:var(--line-2);background:rgba(255,255,255,.03)}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold-2)}
+
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero picture{position:absolute;inset:0}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:saturate(.92) contrast(1.05)}
+  .hero-scrim{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(12,9,7,.72) 0%,rgba(12,9,7,.2) 52%,rgba(12,9,7,.35) 100%),
+    linear-gradient(180deg,rgba(12,9,7,.15) 0%,rgba(12,9,7,.15) 45%,rgba(12,9,7,.92) 100%)}
+  .hero-in{position:relative;z-index:1;padding:48px 0 64px;max-width:720px}
+  .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(40px,6.2vw,78px);line-height:.98;letter-spacing:-.02em;margin:16px 0 0}
+  .hero h1 em{font-style:italic;color:var(--gold-2)}
+  .hero .sub{color:var(--dim);font-size:18px;line-height:1.55;max-width:44ch;margin:22px 0 0}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .stamp{display:inline-flex;align-items:center;gap:10px;border:1px dashed var(--line-2);padding:8px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:28px}
+  .stamp i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);font-style:normal}
+
+  .prov{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.28)}
+  .prov-in{display:grid;grid-template-columns:repeat(4,1fr)}
+  .prov-in div{padding:22px 18px;border-right:1px solid var(--line)}
+  .prov-in div:last-child{border-right:none}
+  .prov-in .v{font-family:var(--disp);font-size:22px}
+  .prov-in .l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+
+  section{padding:92px 0;scroll-margin-top:84px}
+  .sec-head{max-width:640px}
+  .sec-head h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.01em;margin:12px 0 0}
+  .sec-head p{color:var(--dim);font-size:17px;margin-top:14px;max-width:54ch}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 22px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-2);background:transparent;color:var(--dim);padding:8px 14px;border-radius:100px;cursor:pointer}
+  .chip.on,.chip:hover{border-color:var(--gold);color:var(--cream)}
+  .chip.on{background:var(--gold);color:#1c1206}
+
+  .masonry{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tile{position:relative;cursor:zoom-in;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#0a0806}
+  .tile img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .5s ease;filter:saturate(.95)}
+  .tile:hover img{transform:scale(1.035)}
+  .tag{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);border:1px dashed rgba(198,160,82,.55);background:rgba(12,9,7,.72);padding:5px 8px;backdrop-filter:blur(6px)}
+  .tag.ice{color:var(--ice);border-color:rgba(138,163,168,.55)}
+  .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(180deg,transparent,rgba(8,6,4,.88));font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .split-3{grid-template-columns:repeat(3,1fr)}
+  .sede{position:relative;min-height:560px;overflow:hidden;border:1px solid var(--line);border-radius:4px;margin-top:28px}
+  .sede img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+  .sede .body{position:relative;z-index:1;max-width:540px;padding:48px 32px 36px;background:linear-gradient(90deg,rgba(10,8,6,.88),rgba(10,8,6,.35) 70%,transparent)}
+  .sede h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:10px 0 0}
+  .sede p{color:var(--dim);margin-top:12px;max-width:42ch}
+  .panel{position:relative;min-height:420px;overflow:hidden;border:1px solid var(--line);border-radius:4px}
+  .panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .panel .body{position:absolute;left:0;right:0;bottom:0;padding:28px 26px;background:linear-gradient(180deg,transparent,rgba(10,8,6,.94) 55%)}
+  .panel h3{font-family:var(--disp);font-weight:400;font-size:32px;margin:8px 0 0}
+  .panel p{color:var(--dim);margin-top:10px;max-width:42ch}
+
+  .films{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+  .film{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0a0806;aspect-ratio:9/16}
+  .film video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+  .film .play{position:absolute;inset:auto 12px 12px auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#1c1206;background:var(--gold);border:0;padding:7px 10px;border-radius:6px;cursor:pointer;z-index:2}
+  .film .flab{position:absolute;left:10px;top:10px;z-index:2;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:rgba(12,9,7,.7);border:1px dashed var(--line-2);padding:5px 8px}
+
+  .story{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:center}
+  .story-art{position:relative;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;min-height:520px}
+  .story-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .pull{font-family:var(--disp);font-style:italic;font-size:24px;line-height:1.35;color:var(--cream);border-left:2px solid var(--gold);padding-left:20px;margin:22px 0}
+  .story-copy p{color:var(--dim);margin-top:14px}
+
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+  .lane{border:1px solid var(--line);padding:40px 38px 36px;background:linear-gradient(180deg,var(--panel),var(--soil-2));border-radius:4px}
+  .lane h3{font-family:var(--disp);font-weight:400;font-size:34px;margin:12px 0 0}
+  .lane p{color:var(--dim);margin-top:14px;max-width:46ch;line-height:1.65}
+
+  #contatti{padding-top:100px;padding-bottom:110px}
+  .contact{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:44px}
+  .facts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:0}
+  .fact{border:1px dashed var(--line-2);padding:22px 22px 20px;background:rgba(0,0,0,.22)}
+  .fact .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .fact .val{font-family:var(--disp);font-size:22px;margin-top:8px}
+  .fact .hint{font-size:13px;color:var(--faint);margin-top:6px}
+  .card-form{border:1px solid var(--line-2);padding:40px 38px 36px;background:linear-gradient(180deg,var(--panel),var(--soil-2));border-radius:4px}
+  .fields{display:grid;gap:18px;margin-top:22px}
+  .fields label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:grid;gap:8px}
+  .fields input,.fields select,.textarea,textarea{background:rgba(0,0,0,.35);border:1px solid var(--line-2);border-radius:8px;color:var(--cream);padding:14px 16px;outline:none}
+  .fields input:focus,.fields select:focus,textarea:focus{border-color:var(--gold)}
+  textarea{min-height:130px;resize:vertical}
+  .need{display:flex;gap:10px;flex-wrap:wrap}
+  .need label{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);padding:10px 14px;border-radius:8px;cursor:pointer;letter-spacing:.06em;text-transform:none;font-size:14px;color:var(--dim);font-family:var(--body)}
+  .need input{accent-color:var(--gold)}
+  .form-note{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:16px;line-height:1.55}
+  .card-form .btn{margin-top:4px;align-self:start;width:100%;justify-content:center}
+  .thanks{display:none;border:1px solid var(--gold);color:var(--gold-2);padding:16px;margin-top:16px;font-family:var(--disp);font-size:20px}
+
+  footer{border-top:1px solid var(--line);padding:56px 0 36px;background:rgba(0,0,0,.28)}
+  .foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .foot-blurb{color:var(--veil);font-size:14px;max-width:36ch;margin-top:10px}
+  .foot a{color:var(--dim)}
+  .foot a:hover{color:var(--cream)}
+  .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .lb{position:fixed;inset:0;background:rgba(6,4,3,.92);z-index:80;display:none;place-items:center;padding:24px}
+  .lb.on{display:grid}
+  .lb img{max-height:88vh;max-width:min(920px,92vw);border:1px solid var(--line-2);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+  .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .lb .x{position:absolute;top:16px;right:20px;background:transparent;border:0;color:var(--cream);font-size:28px;cursor:pointer}
+
+  @media(max-width:980px){
+    .prov-in{grid-template-columns:1fr 1fr}
+    .prov-in div{border-bottom:1px solid var(--line)}
+    .masonry{grid-template-columns:1fr 1fr}
+    .films{grid-template-columns:1fr 1fr}
+    .split,.split-3,.story,.contact,.lanes{grid-template-columns:1fr}
+    .sede{min-height:420px}
+    .sede .body{background:linear-gradient(180deg,transparent,rgba(10,8,6,.92))}
+    .story-art{min-height:380px}
+    .panel{min-height:380px}
+  }
+  @media(max-width:720px){
+    .nav-right .btn{display:none}
+    .nav-in{height:auto;min-height:64px;padding:8px 0}
+    .ann{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .facts{grid-template-columns:1fr}
+    .films{grid-template-columns:1fr 1fr}
+    .hero{min-height:86vh}
+    .hero-bg{object-position:center 18%}
+    .brand .wm{font-size:18px}
+    .lang button{padding:7px 7px;letter-spacing:.04em}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .tile img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ann"><b>Italia Gourmet</b> · Brescia · <span data-i="ann">Tartufo nero fresco e congelato · Commercio in tutto il mondo</span></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <svg class="mk" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs><radialGradient id="nav-t" cx="40%" cy="34%" r="72%"><stop offset="0" stop-color="#6a4f2c"/><stop offset=".55" stop-color="#3a2917"/><stop offset="1" stop-color="#120c07"/></radialGradient></defs>
+        <path d="M50 7C71 7 93 25 93 51 93 79 71 95 50 94 27 93 7 75 7 49 7 23 29 7 50 7Z" fill="url(#nav-t)" stroke="#7a5c30" stroke-width="1"/>
+      </svg>
+      <span class="wm">Italia Gourmet<small>Brescia · Tartufo nero</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#magazzino" data-i="navMag">Magazzino</a>
+      <a href="#lotti" data-i="navLots">Fresco e congelato</a>
+      <a href="#sede" data-i="navSede">Sede</a>
+      <a href="#storia" data-i="navStory">La nostra storia</a>
+      <a href="#contatti" data-i="navContact">Contatti</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Lingua">
+        <button type="button" class="on" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn-gold" href="#contatti" data-i="navCta">Richiedi disponibilità</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="media/hero.jpg" />
+    <img class="hero-bg" src="media/hero-wide.jpg" alt="Cassa di tartufo nero fresco in magazzino a Brescia, con moneta da 2 euro per il calibro" />
+  </picture>
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow" data-i="heroEye">Casa di commercio · Brescia</span>
+    <h1 data-i="heroTitle">Il tartufo nero,<br><em>dal magazzino al mondo.</em></h1>
+    <p class="sub" data-i="heroSub">Acquistiamo e vendiamo tartufo nero fresco e congelato. Dalla sede di Brescia forniamo ristoranti, importatori e le migliori aziende europee.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#magazzino" data-i="heroCta1">Entra nel magazzino</a>
+      <a class="btn btn-line" href="#contatti" data-i="heroCta2">Richiedi disponibilità</a>
+    </div>
+    <div class="stamp"><i></i><span data-i="heroStamp">Fresco · Congelato · Brescia · Mondo</span></div>
+  </div>
+</header>
+
+<div class="prov">
+  <div class="wrap prov-in">
+    <div><div class="v serif">Brescia</div><div class="l" data-i="m1">Sede operativa</div></div>
+    <div><div class="v serif" data-i="m2v">Mondo</div><div class="l" data-i="m2">Acquisto e vendita</div></div>
+    <div><div class="v serif" data-i="m3v">Fresco</div><div class="l" data-i="m3">Di stagione, in cassa</div></div>
+    <div><div class="v serif" data-i="m4v">Congelato</div><div class="l" data-i="m4">Continuità tutto l'anno</div></div>
+  </div>
+</div>
+
+<section id="magazzino" class="wrap">
+  <div class="sec-head">
+    <div class="hairline"></div>
+    <span class="eyebrow" data-i="magEye">Magazzino virtuale</span>
+    <h2 data-i="magTitle">Quello che c’è oggi in cassa.</h2>
+    <p data-i="magP">Foto reali del magazzino: tartufo nero fresco e congelato, selezionato e calibrato a Brescia. Niente stock photography — queste sono le cassette.</p>
+  </div>
+  <div class="filters">
+    <button class="chip on" data-filter="all" data-i="fAll">Tutto</button>
+    <button class="chip" data-filter="fresh" data-i="fFresh">Fresco</button>
+    <button class="chip" data-filter="frozen" data-i="fFrozen">Congelato</button>
+    <button class="chip" data-filter="white" data-i="fWhite">Bianchetto</button>
+  </div>
+  <div class="masonry" id="grid"></div>
+</section>
+
+<section id="lotti" class="wrap" style="padding-top:20px">
+  <div class="sec-head">
+    <div class="hairline"></div>
+    <span class="eyebrow" data-i="lotEye">Due modi di avere tartufo</span>
+    <h2 data-i="lotTitle">Fresco quando la stagione lo dà. Congelato quando serve continuità.</h2>
+  </div>
+  <div class="split split-3">
+    <article class="panel">
+      <img src="media/crate-lot.jpg" alt="Cassa di tartufo nero fresco" />
+      <div class="body">
+        <span class="eyebrow" data-i="freshEye">Tuber · fresco</span>
+        <h3 data-i="freshT">Tartufo nero fresco</h3>
+        <p data-i="freshP">Selezionato, calibrato, pronto per la cucina e per il commercio. Disponibilità legata alla stagione — quello che vedete in cassa è quello che parte.</p>
+      </div>
+    </article>
+    <article class="panel">
+      <img src="media/nero-cut.jpg" alt="Tartufo nero congelato" />
+      <div class="body">
+        <span class="eyebrow" style="color:var(--ice)" data-i="frozEye">Tuber · congelato</span>
+        <h3 data-i="frozT">Tartufo nero congelato</h3>
+        <p data-i="frozP">Per chi ha bisogno di continuità tutto l’anno. Stoccato e spedito da Brescia verso l’Europa e il resto del mondo.</p>
+      </div>
+    </article>
+    <article class="panel">
+      <img src="media/bianchetto.jpg" alt="Tartufo bianchetto" />
+      <div class="body">
+        <span class="eyebrow" data-i="whiteEye">Tuber · bianchetto</span>
+        <h3 data-i="whiteT">Tartufo bianchetto</h3>
+        <p data-i="whiteP">Selezione chiara, a lotto. Per chi cerca un tartufo più accessibile, sempre dal magazzino di Brescia.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="video" class="wrap" style="padding-top:20px">
+  <div class="sec-head">
+    <div class="hairline"></div>
+    <span class="eyebrow" data-i="vidEye">Dal magazzino</span>
+    <h2 data-i="vidTitle">Il lotto, in movimento.</h2>
+    <p data-i="vidP">Riprese fatte in magazzino: selezione, casse, congelato. Tocca un video per avviarlo.</p>
+  </div>
+  <div class="films" id="films"></div>
+</section>
+
+<section id="storia" class="wrap">
+  <div class="story">
+    <div class="story-art">
+      <img src="media/cut-gleba.jpg" alt="Tartufo nero tagliato: gleba chiara, selezione in magazzino" />
+    </div>
+    <div class="story-copy">
+      <div class="hairline"></div>
+      <span class="eyebrow" data-i="stEye">La nostra storia</span>
+      <h2 class="serif" style="font-size:clamp(28px,3.6vw,42px);font-weight:400;margin-top:12px" data-i="stTitle">Anni di esperienza. Un solo prodotto, fatto bene.</h2>
+      <blockquote class="pull" data-i="stPull">Non siamo un negozio. Siamo una casa di commercio: acquistiamo, selezioniamo, conserviamo, vendiamo.</blockquote>
+      <p data-i="stP1">Italia Gourmet opera da Brescia sul tartufo nero. L’esperienza si vede nella selezione: ogni cassa viene controllata, ogni calibro dichiarato, ogni spedizione preparata per chi cucina e per chi rivende.</p>
+      <p data-i="stP2">Forniamo le migliori aziende europee — ristorazione, importatori, industria gourmet — e commerciamo in tutto il mondo. Chi ha tartufo da vendere trova in noi un acquirente. Chi deve rifornirsi trova un magazzino.</p>
+    </div>
+  </div>
+  <div class="lanes">
+    <div class="lane">
+      <span class="eyebrow" data-i="buyEye">Per chi vende</span>
+      <h3 data-i="buyT">Acquistiamo</h3>
+      <p data-i="buyP">Cercatori, ditte e magazzini: valutiamo e acquistiamo tartufo nero fresco e congelato. Diteci il lotto, il calibro, la quantità.</p>
+    </div>
+    <div class="lane">
+      <span class="eyebrow" data-i="sellEye">Per chi compra</span>
+      <h3 data-i="sellT">Vendiamo</h3>
+      <p data-i="sellP">Lotti pronti, fresco o congelato, per ristoranti, importatori e aziende in Europa e oltre. Spedizione dal magazzino di Brescia.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sede" class="wrap">
+  <div class="sec-head">
+    <div class="hairline"></div>
+    <span class="eyebrow" data-i="sedeEye">Sede operativa · Brescia</span>
+    <h2 data-i="sedeTitle">Cella e catena del freddo.</h2>
+    <p data-i="sedeP">Il magazzino da cui partono i lotti: celle refrigerate, calibro, spedizione. Tartufo fresco e congelato, sotto controllo termico.</p>
+  </div>
+  <figure class="sede">
+    <img src="media/sede.jpg" alt="Cella frigorifera Italia Gourmet, Brescia" />
+    <div class="body">
+      <span class="eyebrow" data-i="sedeTag">Brescia · cella</span>
+      <h2 data-i="sedeCap">Dove stocchiamo il lotto.</h2>
+      <p data-i="sedeCapP">Sede operativa in provincia di Brescia. Indirizzo completo: da inserire.</p>
+    </div>
+  </figure>
+</section>
+
+<section id="contatti" class="wrap">
+  <div class="sec-head">
+    <div class="hairline"></div>
+    <span class="eyebrow" data-i="coEye">Contattaci</span>
+    <h2 data-i="coTitle">Parliamo di disponibilità.</h2>
+    <p data-i="coP">Nome del referente, telefono e indirizzo completo della sede saranno pubblicati a breve. Nel frattempo scriveteci: rispondiamo da Brescia.</p>
+  </div>
+  <div class="contact">
+    <div class="facts">
+      <div class="fact"><div class="k" data-i="kSede">Sede</div><div class="val">Brescia, Italia</div></div>
+      <div class="fact"><div class="k" data-i="kAddr">Indirizzo</div><div class="val" data-i="vAddr">Da inserire</div><div class="hint" data-i="hAddr">Via e civico, a seguire</div></div>
+      <div class="fact"><div class="k" data-i="kPers">Referente</div><div class="val" data-i="vPers">Da inserire</div><div class="hint" data-i="hPers">Nome e cognome</div></div>
+      <div class="fact"><div class="k" data-i="kTel">Telefono</div><div class="val" data-i="vTel">Da inserire</div><div class="hint">+39 · · · · · ·</div></div>
+    </div>
+    <form class="card-form" id="form">
+      <span class="eyebrow" data-i="formEye">Richiesta</span>
+      <h3 class="serif" style="font-weight:400;font-size:28px;margin-top:10px;line-height:1.2" data-i="formTitle">Un lotto, una domanda.</h3>
+      <div class="fields">
+        <label><span data-i="lName">Nome</span><input name="name" required /></label>
+        <label><span data-i="lCo">Azienda</span><input name="company" /></label>
+        <label><span data-i="lEm">Email</span><input type="email" name="email" required /></label>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px" data-i="lNeed">Vi serve</div>
+          <div class="need">
+            <label><input type="radio" name="need" value="buy" /> <span data-i="nBuy">Acquistare</span></label>
+            <label><input type="radio" name="need" value="sell" /> <span data-i="nSell">Vendere</span></label>
+            <label><input type="radio" name="need" value="both" checked /> <span data-i="nBoth">Da valutare</span></label>
+          </div>
+        </div>
+        <label><span data-i="lMsg">Messaggio</span><textarea name="msg" placeholder=""></textarea></label>
+        <button class="btn btn-gold" type="submit" data-i="lSend">Invia richiesta</button>
+      </div>
+      <p class="form-note" data-i="formNote">Il modulo verrà collegato all’email dell’azienda. Per ora resta sul sito, pronto per il contatto.</p>
+      <div class="thanks" id="thanks" data-i="thanks">Grazie. Vi ricontattiamo da Brescia.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="wm serif" style="font-size:22px">Italia Gourmet</span>
+        <p class="foot-blurb" data-i="footBlurb">Casa di commercio del tartufo nero. Fresco e congelato, da Brescia al mondo.</p>
+      </div>
+      <div style="display:flex;gap:28px;color:var(--dim);font-size:14px">
+        <a href="#magazzino" data-i="navMag">Magazzino</a>
+        <a href="#sede" data-i="navSede">Sede</a>
+        <a href="#storia" data-i="navStory">Storia</a>
+        <a href="#contatti" data-i="navContact">Contatti</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Italia Gourmet · Brescia, Italia</span>
+      <span data-i="legal">Nome, sede completa e telefono: da confermare</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <img alt="" />
+  <p></p>
+</div>
+
+<script>
+  const I18N = {
+    it: {
+      title: "Italia Gourmet — Tartufo nero, da Brescia al mondo",
+      desc: "Italia Gourmet, Brescia. Acquistiamo e vendiamo tartufo nero fresco e congelato in tutto il mondo. Anni di esperienza al servizio delle migliori aziende europee.",
+      ann: "Tartufo nero fresco e congelato · Commercio in tutto il mondo",
+      navMag: "Magazzino", navLots: "Fresco e congelato", navSede: "Sede", navStory: "La nostra storia", navContact: "Contatti", navCta: "Richiedi disponibilità",
+      heroEye: "Casa di commercio · Brescia",
+      heroTitle: "Il tartufo nero,<br><em>dal magazzino al mondo.</em>",
+      heroSub: "Acquistiamo e vendiamo tartufo nero fresco e congelato. Dalla sede di Brescia forniamo ristoranti, importatori e le migliori aziende europee.",
+      heroCta1: "Entra nel magazzino", heroCta2: "Richiedi disponibilità",
+      heroStamp: "Fresco · Congelato · Brescia · Mondo",
+      m1: "Sede operativa", m2v: "Mondo", m2: "Acquisto e vendita", m3v: "Fresco", m3: "Di stagione, in cassa", m4v: "Congelato", m4: "Continuità tutto l'anno",
+      magEye: "Magazzino virtuale", magTitle: "Quello che c’è oggi in cassa.",
+      magP: "Foto reali del magazzino: tartufo nero fresco e congelato, selezionato e calibrato a Brescia. Niente stock photography — queste sono le cassette.",
+      fAll: "Tutto", fFresh: "Fresco", fFrozen: "Congelato", fWhite: "Bianchetto",
+      lotEye: "Tre selezioni", lotTitle: "Fresco, congelato, bianchetto.",
+      freshEye: "Tuber · fresco", freshT: "Tartufo nero fresco",
+      freshP: "Selezionato, calibrato, pronto per la cucina e per il commercio. Disponibilità legata alla stagione — quello che vedete in cassa è quello che parte.",
+      frozEye: "Tuber · congelato", frozT: "Tartufo nero congelato",
+      frozP: "Per chi ha bisogno di continuità tutto l’anno. Stoccato e spedito da Brescia verso l’Europa e il resto del mondo.",
+      whiteEye: "Tuber · bianchetto", whiteT: "Tartufo bianchetto",
+      whiteP: "Selezione chiara, a lotto. Per chi cerca un tartufo più accessibile, sempre dal magazzino di Brescia.",
+      sedeEye: "Sede operativa · Brescia", sedeTitle: "Cella e catena del freddo.",
+      sedeP: "Il magazzino da cui partono i lotti: celle refrigerate, calibro, spedizione. Tartufo fresco e congelato, sotto controllo termico.",
+      sedeTag: "Brescia · cella", sedeCap: "Dove stocchiamo il lotto.",
+      sedeCapP: "Sede operativa in provincia di Brescia. Indirizzo completo: da inserire.",
+      vidEye: "Dal magazzino", vidTitle: "Il lotto, in movimento.", vidP: "Riprese fatte in magazzino: selezione, casse, congelato. Tocca un video per avviarlo.",
+      stEye: "La nostra storia", stTitle: "Anni di esperienza. Un solo prodotto, fatto bene.",
+      stPull: "Non siamo un negozio. Siamo una casa di commercio: acquistiamo, selezioniamo, conserviamo, vendiamo.",
+      stP1: "Italia Gourmet opera da Brescia sul tartufo nero. L’esperienza si vede nella selezione: ogni cassa viene controllata, ogni calibro dichiarato, ogni spedizione preparata per chi cucina e per chi rivende.",
+      stP2: "Forniamo le migliori aziende europee — ristorazione, importatori, industria gourmet — e commerciamo in tutto il mondo. Chi ha tartufo da vendere trova in noi un acquirente. Chi deve rifornirsi trova un magazzino.",
+      buyEye: "Per chi vende", buyT: "Acquistiamo", buyP: "Cercatori, ditte e magazzini: valutiamo e acquistiamo tartufo nero fresco e congelato. Diteci il lotto, il calibro, la quantità.",
+      sellEye: "Per chi compra", sellT: "Vendiamo", sellP: "Lotti pronti, fresco o congelato, per ristoranti, importatori e aziende in Europa e oltre. Spedizione dal magazzino di Brescia.",
+      coEye: "Contattaci", coTitle: "Parliamo di disponibilità.",
+      coP: "Nome del referente, telefono e indirizzo completo della sede saranno pubblicati a breve. Nel frattempo scriveteci: rispondiamo da Brescia.",
+      kSede: "Sede", kAddr: "Indirizzo", vAddr: "Da inserire", hAddr: "Via e civico, a seguire",
+      kPers: "Referente", vPers: "Da inserire", hPers: "Nome e cognome", kTel: "Telefono", vTel: "Da inserire",
+      formEye: "Richiesta", formTitle: "Un lotto, una domanda.",
+      lName: "Nome", lCo: "Azienda", lEm: "Email", lNeed: "Vi serve", nBuy: "Acquistare", nSell: "Vendere", nBoth: "Da valutare",
+      lMsg: "Messaggio", lSend: "Invia richiesta",
+      formNote: "Il modulo verrà collegato all’email dell’azienda. Per ora resta sul sito, pronto per il contatto.",
+      thanks: "Grazie. Vi ricontattiamo da Brescia.",
+      footBlurb: "Casa di commercio del tartufo nero. Fresco e congelato, da Brescia al mondo.",
+      legal: "Nome, sede completa e telefono: da confermare",
+      play: "Avvia"
+    },
+    en: {
+      title: "Italia Gourmet — Black truffle, from Brescia to the world",
+      desc: "Italia Gourmet, Brescia. We buy and sell fresh and frozen black truffle worldwide. Years of experience supplying leading European companies.",
+      ann: "Fresh and frozen black truffle · Traded worldwide",
+      navMag: "Warehouse", navLots: "Fresh & frozen", navSede: "Base", navStory: "Our story", navContact: "Contact", navCta: "Request availability",
+      heroEye: "Trading house · Brescia",
+      heroTitle: "Black truffle,<br><em>from the warehouse to the world.</em>",
+      heroSub: "We buy and sell fresh and frozen black truffle. From Brescia we supply restaurants, importers, and leading European food companies.",
+      heroCta1: "Enter the warehouse", heroCta2: "Request availability",
+      heroStamp: "Fresh · Frozen · Brescia · Worldwide",
+      m1: "Operating base", m2v: "Worldwide", m2: "We buy and we sell", m3v: "Fresh", m3: "In season, in crate", m4v: "Frozen", m4: "Supply all year",
+      magEye: "Virtual warehouse", magTitle: "What’s in the crates today.",
+      magP: "Real warehouse photographs: fresh and frozen black truffle, graded in Brescia. No stock shots — these are the actual crates.",
+      fAll: "All", fFresh: "Fresh", fFrozen: "Frozen", fWhite: "Bianchetto",
+      lotEye: "Three selections", lotTitle: "Fresh, frozen, bianchetto.",
+      freshEye: "Tuber · fresh", freshT: "Fresh black truffle",
+      freshP: "Selected, sized, ready for the kitchen and for trade. Availability follows the season — what you see in the crate is what ships.",
+      frozEye: "Tuber · frozen", frozT: "Frozen black truffle",
+      frozP: "For year-round continuity. Stored and shipped from Brescia across Europe and the rest of the world.",
+      whiteEye: "Tuber · bianchetto", whiteT: "Bianchetto truffle",
+      whiteP: "A paler selection, sold by the lot. For those who want truffle without waiting for the black season — from the Brescia warehouse.",
+      sedeEye: "Operating base · Brescia", sedeTitle: "Cold room and cold chain.",
+      sedeP: "The warehouse the lots leave from: refrigerated cells, grading, dispatch. Fresh and frozen truffle, under temperature control.",
+      sedeTag: "Brescia · cold room", sedeCap: "Where we hold the lot.",
+      sedeCapP: "Operating base in the province of Brescia. Full address: to be added.",
+      vidEye: "From the warehouse", vidTitle: "The lot, in motion.", vidP: "Shot in the warehouse: grading, crates, frozen stock. Tap a film to play.",
+      stEye: "Our story", stTitle: "Years of experience. One product, done properly.",
+      stPull: "We are not a shop. We are a trading house: we buy, we grade, we hold, we sell.",
+      stP1: "Italia Gourmet works black truffle from Brescia. Experience shows in the grading: every crate checked, every size declared, every shipment prepared for kitchens and for resellers.",
+      stP2: "We supply leading European companies — restaurants, importers, gourmet industry — and we trade worldwide. If you have truffle to sell, we buy. If you need stock, we have a warehouse.",
+      buyEye: "Sellers", buyT: "We buy", buyP: "Foragers, firms, warehouses: we assess and buy fresh and frozen black truffle. Tell us the lot, the size, the quantity.",
+      sellEye: "Buyers", sellT: "We sell", sellP: "Ready lots, fresh or frozen, for restaurants, importers and companies in Europe and beyond. Shipped from Brescia.",
+      coEye: "Contact us", coTitle: "Let’s talk availability.",
+      coP: "Contact name, phone and the full Brescia address will be published shortly. Write to us in the meantime — we reply from Brescia.",
+      kSede: "Base", kAddr: "Address", vAddr: "To be added", hAddr: "Street and number, next",
+      kPers: "Contact", vPers: "To be added", hPers: "Name", kTel: "Phone", vTel: "To be added",
+      formEye: "Enquiry", formTitle: "A lot, a question.",
+      lName: "Name", lCo: "Company", lEm: "Email", lNeed: "You want to", nBuy: "Buy", nSell: "Sell", nBoth: "Not sure yet",
+      lMsg: "Message", lSend: "Send enquiry",
+      formNote: "The form will be wired to the company email. For now it stays on the site, ready for the contact details.",
+      thanks: "Thank you. We’ll come back to you from Brescia.",
+      footBlurb: "Black truffle trading house. Fresh and frozen, from Brescia to the world.",
+      legal: "Name, full address and phone: to be confirmed",
+      play: "Play"
+    },
+    es: {
+      title: "Italia Gourmet — Trufa negra, de Brescia al mundo",
+      desc: "Italia Gourmet, Brescia. Compramos y vendemos trufa negra fresca y congelada en todo el mundo. Años de experiencia al servicio de las mejores empresas europeas.",
+      ann: "Trufa negra fresca y congelada · Comercio en todo el mundo",
+      navMag: "Almacén", navLots: "Fresco y congelado", navSede: "Sede", navStory: "Nuestra historia", navContact: "Contacto", navCta: "Consultar disponibilidad",
+      heroEye: "Casa de comercio · Brescia",
+      heroTitle: "La trufa negra,<br><em>del almacén al mundo.</em>",
+      heroSub: "Compramos y vendemos trufa negra fresca y congelada. Desde Brescia abastecemos restaurantes, importadores y las mejores empresas europeas.",
+      heroCta1: "Entrar en el almacén", heroCta2: "Consultar disponibilidad",
+      heroStamp: "Fresco · Congelado · Brescia · Mundo",
+      m1: "Sede operativa", m2v: "Mundo", m2: "Compra y venta", m3v: "Fresco", m3: "De temporada, en caja", m4v: "Congelado", m4: "Continuidad todo el año",
+      magEye: "Almacén virtual", magTitle: "Lo que hay hoy en caja.",
+      magP: "Fotos reales del almacén: trufa negra fresca y congelada, seleccionada y calibrada en Brescia. No hay fotos de stock: estas son las cajas.",
+      fAll: "Todo", fFresh: "Fresco", fFrozen: "Congelado", fWhite: "Bianchetto",
+      lotEye: "Tres selecciones", lotTitle: "Fresco, congelado, bianchetto.",
+      freshEye: "Tuber · fresco", freshT: "Trufa negra fresca",
+      freshP: "Seleccionada, calibrada, lista para la cocina y para el comercio. La disponibilidad sigue la temporada: lo que ven en caja es lo que sale.",
+      frozEye: "Tuber · congelado", frozT: "Trufa negra congelada",
+      frozP: "Para quien necesita continuidad todo el año. Almacenada y enviada desde Brescia a Europa y al resto del mundo.",
+      whiteEye: "Tuber · bianchetto", whiteT: "Trufa bianchetto",
+      whiteP: "Selección clara, por lote. Para quien busca trufa más accesible, siempre desde el almacén de Brescia.",
+      sedeEye: "Sede operativa · Brescia", sedeTitle: "Cámara y cadena de frío.",
+      sedeP: "El almacén del que salen los lotes: cámaras frigoríficas, calibre, envío. Trufa fresca y congelada, bajo control térmico.",
+      sedeTag: "Brescia · cámara", sedeCap: "Donde guardamos el lote.",
+      sedeCapP: "Sede operativa en la provincia de Brescia. Dirección completa: por completar.",
+      vidEye: "Desde el almacén", vidTitle: "El lote, en movimiento.", vidP: "Grabado en el almacén: selección, cajas, congelado. Toque un vídeo para reproducirlo.",
+      stEye: "Nuestra historia", stTitle: "Años de experiencia. Un solo producto, bien hecho.",
+      stPull: "No somos una tienda. Somos una casa de comercio: compramos, seleccionamos, conservamos, vendemos.",
+      stP1: "Italia Gourmet trabaja la trufa negra desde Brescia. La experiencia se ve en la selección: cada caja se controla, cada calibre se declara, cada envío se prepara para quien cocina y para quien revende.",
+      stP2: "Abastecemos a las mejores empresas europeas — restauración, importadores, industria gourmet — y comerciamos en todo el mundo. Quien tiene trufa para vender encuentra en nosotros un comprador. Quien necesita stock encuentra un almacén.",
+      buyEye: "Para quien vende", buyT: "Compramos", buyP: "Buscadores, empresas y almacenes: valoramos y compramos trufa negra fresca y congelada. Díganos el lote, el calibre, la cantidad.",
+      sellEye: "Para quien compra", sellT: "Vendemos", sellP: "Lotes listos, fresco o congelado, para restaurantes, importadores y empresas en Europa y más allá. Envío desde el almacén de Brescia.",
+      coEye: "Contacto", coTitle: "Hablemos de disponibilidad.",
+      coP: "El nombre del responsable, el teléfono y la dirección completa de la sede se publicarán en breve. Mientras tanto, escríbanos: respondemos desde Brescia.",
+      kSede: "Sede", kAddr: "Dirección", vAddr: "Por completar", hAddr: "Calle y número, a continuación",
+      kPers: "Contacto", vPers: "Por completar", hPers: "Nombre y apellidos", kTel: "Teléfono", vTel: "Por completar",
+      formEye: "Consulta", formTitle: "Un lote, una pregunta.",
+      lName: "Nombre", lCo: "Empresa", lEm: "Email", lNeed: "Necesitan", nBuy: "Comprar", nSell: "Vender", nBoth: "Por valorar",
+      lMsg: "Mensaje", lSend: "Enviar consulta",
+      formNote: "El formulario se conectará al correo de la empresa. Por ahora permanece en el sitio, listo para el contacto.",
+      thanks: "Gracias. Les responderemos desde Brescia.",
+      footBlurb: "Casa de comercio de trufa negra. Fresca y congelada, de Brescia al mundo.",
+      legal: "Nombre, sede completa y teléfono: por confirmar",
+      play: "Ver"
+    }
+  };
+
+  const SHOTS = [
+    { src:"media/hero.jpg", kind:"fresh", it:"Cassa in calibro · fresco", en:"Sized crate · fresh", es:"Caja en calibre · fresco" },
+    { src:"media/crate-coin.jpg", kind:"fresh", it:"Calibro sul lotto (riferimento €2)", en:"Lot sizing (€2 for scale)", es:"Calibre del lote (referencia 2 €)" },
+    { src:"media/crate-coin-2.jpg", kind:"fresh", it:"Selezione in cassa · fresco", en:"Crate selection · fresh", es:"Selección en caja · fresco" },
+    { src:"media/crate-full.jpg", kind:"fresh", it:"Cassa piena · magazzino Brescia", en:"Full crate · Brescia warehouse", es:"Caja llena · almacén Brescia" },
+    { src:"media/crate-stack.jpg", kind:"fresh", it:"Due casse, stesso lotto", en:"Two crates, same lot", es:"Dos cajas, mismo lote" },
+    { src:"media/crate-pair.jpg", kind:"fresh", it:"Linea di casse in magazzino", en:"Crate line in the warehouse", es:"Línea de cajas en el almacén" },
+    { src:"media/crate-teal.jpg", kind:"fresh", it:"Lotto fresco, cassa nera", en:"Fresh lot, black crate", es:"Lote fresco, caja negra" },
+    { src:"media/crate-fill.jpg", kind:"fresh", it:"Arrivo in cassa", en:"Just into crate", es:"Llegada a caja" },
+    { src:"media/cut-gleba.jpg", kind:"fresh", it:"Controllo al taglio · gleba", en:"Cut check · gleba", es:"Control al corte · gleba" },
+    { src:"media/five-steel.jpg", kind:"fresh", it:"Pezzi al banco", en:"Pieces on the bench", es:"Piezas en el banco" },
+    { src:"media/pile-close.jpg", kind:"frozen", it:"Lotto compatto · congelato", en:"Packed lot · frozen", es:"Lote compacto · congelado" },
+    { src:"media/frozen-yellow.jpg", kind:"frozen", it:"Congelato in cassa", en:"Frozen in crate", es:"Congelado en caja" },
+    { src:"media/frozen-net.jpg", kind:"frozen", it:"Rete per spedizione", en:"Net for dispatch", es:"Red para envío" },
+    { src:"media/frozen-pile.jpg", kind:"frozen", it:"Tartufo nero congelato", en:"Frozen black truffle", es:"Trufa negra congelada" },
+    { src:"media/frozen-bin.jpg", kind:"frozen", it:"Cassone congelato", en:"Frozen bin", es:"Cajón congelado" },
+    { src:"media/sort-table.jpg", kind:"fresh", it:"Selezione al tavolo", en:"Table grading", es:"Selección en mesa" },
+    { src:"media/sort-mix.jpg", kind:"fresh", it:"Calibro misto in lavorazione", en:"Mixed sizes, in work", es:"Calibre mixto en proceso" },
+    { src:"media/crate-work.jpg", kind:"fresh", it:"Magazzino in opera", en:"Warehouse at work", es:"Almacén en marcha" },
+    { src:"media/crate-lot.jpg", kind:"fresh", it:"Cassa di nero fresco", en:"Fresh black crate", es:"Caja de negro fresco" },
+    { src:"media/nero-cut.jpg", kind:"frozen", it:"Nero al taglio · congelato", en:"Cut black · frozen", es:"Negro al corte · congelado" },
+    { src:"media/bin-lot.jpg", kind:"frozen", it:"Cassone in cella", en:"Bin in the cold room", es:"Cajón en cámara" },
+    { src:"media/bin-lot-2.jpg", kind:"frozen", it:"Lotto in cassone", en:"Lot in the bin", es:"Lote en cajón" },
+    { src:"media/bianchetto.jpg", kind:"white", it:"Tartufo bianchetto", en:"Bianchetto truffle", es:"Trufa bianchetto" },
+    { src:"media/sede.jpg", kind:"sede", it:"Cella frigorifera · Brescia", en:"Cold room · Brescia", es:"Cámara frigorífica · Brescia" },
+  ];
+
+  const FILMS = [
+    { src:"media/video/magazzino-1.mp4", poster:"media/video/poster-1.jpg", kind:"frozen", it:"Lotto congelato", en:"Frozen lot", es:"Lote congelado" },
+    { src:"media/video/magazzino-2.mp4", poster:"media/video/poster-2.jpg", kind:"fresh", it:"Selezione al banco", en:"Bench grading", es:"Selección en el banco" },
+    { src:"media/video/magazzino-3.mp4", poster:"media/video/poster-3.jpg", kind:"fresh", it:"Pesata del lotto", en:"Weighing the lot", es:"Pesaje del lote" },
+    { src:"media/video/magazzino-4.mp4", poster:"media/video/poster-4.jpg", kind:"frozen", it:"Controllo pezzo per pezzo", en:"Piece by piece", es:"Control pieza a pieza" },
+  ];
+
+  const saved = localStorage.getItem("ig-lang");
+  let lang = (saved && I18N[saved]) ? saved : "it";
+  let filter = "all";
+
+  function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.it[key] || key; }
+  function cap(item){ return item[lang] || item.it; }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", t("desc"));
+    document.querySelectorAll("[data-i]").forEach(el => {
+      const key = el.getAttribute("data-i");
+      const val = t(key);
+      if (val && val.includes("<")) el.innerHTML = val;
+      else el.textContent = val;
+    });
+    document.querySelectorAll("[data-lang]").forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    try { localStorage.setItem("ig-lang", lang); } catch (e) {}
+    renderGrid();
+    renderFilms();
+  }
+
+  function renderGrid(){
+    const grid = document.getElementById("grid");
+    const shots = SHOTS.filter(s => filter === "all" || s.kind === filter);
+    grid.innerHTML = shots.map(s => `
+      <figure class="tile" data-src="${s.src}" data-cap="${cap(s)}">
+        <img src="${s.src}" alt="${cap(s)}" loading="lazy" />
+        <span class="tag ${s.kind==="frozen"?"ice":""}">${s.kind==="frozen" ? t("fFrozen") : s.kind==="white" ? t("fWhite") : s.kind==="sede" ? t("kSede") : t("fFresh")}</span>
+        <figcaption class="cap">${cap(s)}</figcaption>
+      </figure>`).join("");
+    grid.querySelectorAll(".tile").forEach(tile => {
+      tile.addEventListener("click", () => openLb(tile.dataset.src, tile.dataset.cap));
+    });
+  }
+
+  function renderFilms(){
+    const box = document.getElementById("films");
+    box.innerHTML = FILMS.map((f,i) => `
+      <div class="film">
+        <span class="flab">${cap(f)}</span>
+        <video playsinline preload="metadata" poster="${f.poster}" src="${f.src}"></video>
+        <button class="play" type="button">${t("play")}</button>
+      </div>`).join("");
+    box.querySelectorAll(".film").forEach(card => {
+      const v = card.querySelector("video");
+      const btn = card.querySelector(".play");
+      const toggle = () => {
+        if (v.paused) {
+          box.querySelectorAll("video").forEach(x => { if (x!==v) x.pause(); });
+          v.play();
+          btn.textContent = "❚❚";
+        } else {
+          v.pause();
+          btn.textContent = t("play");
+        }
+      };
+      btn.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+      v.addEventListener("click", toggle);
+      v.addEventListener("ended", () => btn.textContent = t("play"));
+    });
+  }
+
+  const lb = document.getElementById("lb");
+  function openLb(src, cap){
+    lb.querySelector("img").src = src;
+    lb.querySelector("img").alt = cap;
+    lb.querySelector("p").textContent = cap;
+    lb.classList.add("on");
+  }
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("x")) lb.classList.remove("on"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("on"); });
+
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(); }));
+  document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("on", x===b));
+    renderGrid();
+  }));
+
+  document.getElementById("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("thanks").style.display = "block";
+  });
+
+  applyLang();
+</script>
+</body>
+</html>
