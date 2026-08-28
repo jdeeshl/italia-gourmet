@@ -105,18 +105,15 @@
 
   .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
   .split-3{grid-template-columns:repeat(3,1fr)}
-  .sede{position:relative;min-height:560px;overflow:hidden;border:1px solid var(--line);border-radius:4px;margin-top:28px}
-  .sede img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
-  .sede .body{position:relative;z-index:1;max-width:540px;padding:48px 32px 36px;background:linear-gradient(90deg,rgba(10,8,6,.88),rgba(10,8,6,.35) 70%,transparent)}
-  .sede h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,42px);margin:10px 0 0}
-  .sede p{color:var(--dim);margin-top:12px;max-width:42ch}
+  .split-4{grid-template-columns:repeat(4,1fr)}
+
   .panel{position:relative;min-height:420px;overflow:hidden;border:1px solid var(--line);border-radius:4px}
   .panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .panel .body{position:absolute;left:0;right:0;bottom:0;padding:28px 26px;background:linear-gradient(180deg,transparent,rgba(10,8,6,.94) 55%)}
   .panel h3{font-family:var(--disp);font-weight:400;font-size:32px;margin:8px 0 0}
   .panel p{color:var(--dim);margin-top:10px;max-width:42ch}
 
-  .films{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+  .films{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
   .film{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0a0806;aspect-ratio:9/16}
   .film video{width:100%;height:100%;object-fit:cover;cursor:pointer}
   .film .play{position:absolute;inset:auto 12px 12px auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#1c1206;background:var(--gold);border:0;padding:7px 10px;border-radius:6px;cursor:pointer;z-index:2}
@@ -176,8 +173,7 @@
     .masonry{grid-template-columns:1fr 1fr}
     .films{grid-template-columns:1fr 1fr}
     .split,.split-3,.story,.contact,.lanes{grid-template-columns:1fr}
-    .sede{min-height:480px}
-    .sede .body{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:72px 28px 28px;background:linear-gradient(180deg,transparent,rgba(10,8,6,.94) 48%)}
+    .split-4{grid-template-columns:1fr 1fr}
     .story-art{min-height:380px}
     .panel{min-height:380px}
   }
@@ -215,6 +211,7 @@
     .filters{margin:22px 0 16px;gap:8px}
     .chip{padding:9px 12px;font-size:10px;letter-spacing:.08em}
     .masonry{grid-template-columns:1fr;gap:14px}
+    .split-4{grid-template-columns:1fr}
     .cap{font-size:12px;padding:32px 14px 14px}
 
     .split{gap:14px;margin-top:16px}
@@ -234,10 +231,6 @@
     .lanes{gap:14px;margin-top:28px}
     .lane{padding:26px 22px 24px}
     .lane h3{font-size:28px;margin-top:10px}
-
-    .sede{min-height:72vh;margin-top:20px}
-    .sede .body{padding:80px 18px 22px}
-    .sede h2{font-size:clamp(24px,7vw,32px)}
 
     #contatti{padding-top:56px;padding-bottom:64px}
     .contact{gap:20px;margin-top:24px}
@@ -330,6 +323,7 @@
     <button class="chip" data-filter="fresh" data-i="fFresh">Fresco</button>
     <button class="chip" data-filter="frozen" data-i="fFrozen">Congelato</button>
     <button class="chip" data-filter="white" data-i="fWhite">Bianchetto</button>
+    <button class="chip" data-filter="jar" data-i="fJar">In vasetto</button>
   </div>
   <div class="masonry" id="grid"></div>
 </section>
@@ -338,9 +332,9 @@
   <div class="sec-head">
     <div class="hairline"></div>
     <span class="eyebrow" data-i="lotEye">Due modi di avere tartufo</span>
-    <h2 data-i="lotTitle">Fresco quando la stagione lo dà. Congelato quando serve continuità.</h2>
+    <h2 data-i="lotTitle">Fresco, congelato, bianchetto, in vasetto.</h2>
   </div>
-  <div class="split split-3">
+  <div class="split split-4">
     <article class="panel">
       <img src="media/crate-lot.jpg" alt="Cassa di tartufo nero fresco" />
       <div class="body">
@@ -365,6 +359,14 @@
         <p data-i="whiteP">Selezione chiara, a lotto. Per chi cerca un tartufo più accessibile, sempre dal magazzino di Brescia.</p>
       </div>
     </article>
+    <article class="panel">
+      <img src="media/carpaccio-jar.jpg" alt="Carpaccio di tartufo nero in vasetto" style="object-position:center 40%" />
+      <div class="body">
+        <span class="eyebrow" data-i="jarEye">Tuber · in vasetto</span>
+        <h3 data-i="jarT">Crema e carpaccio</h3>
+        <p data-i="jarP">Tartufo nero in vetro: crema in olio e fette porzionate. Pronto per la cucina, tutto l’anno, dal magazzino di Brescia.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -373,7 +375,7 @@
     <div class="hairline"></div>
     <span class="eyebrow" data-i="vidEye">Dal magazzino</span>
     <h2 data-i="vidTitle">Il lotto, in movimento.</h2>
-    <p data-i="vidP">Riprese fatte in magazzino: selezione, casse, congelato. Tocca un video per avviarlo.</p>
+    <p data-i="vidP">Riprese fatte in magazzino: selezione, casse, vasetti. Tocca un video per avviarlo.</p>
   </div>
   <div class="films" id="films"></div>
 </section>
@@ -413,14 +415,6 @@
     <h2 data-i="sedeTitle">Cella e catena del freddo.</h2>
     <p data-i="sedeP">Il magazzino da cui partono i lotti: celle refrigerate, calibro, spedizione. Tartufo fresco e congelato, sotto controllo termico.</p>
   </div>
-  <figure class="sede">
-    <img src="media/sede.jpg" alt="Cella frigorifera Italia Gourmet, Brescia" />
-    <div class="body">
-      <span class="eyebrow" data-i="sedeTag">Brescia · cella</span>
-      <h2 data-i="sedeCap">Dove stocchiamo il lotto.</h2>
-      <p data-i="sedeCapP">Sede operativa in provincia di Brescia. Indirizzo completo: da inserire.</p>
-    </div>
-  </figure>
 </section>
 
 <section id="contatti" class="wrap">
@@ -503,19 +497,19 @@
       m1: "Sede operativa", m2v: "Mondo", m2: "Acquisto e vendita", m3v: "Fresco", m3: "Di stagione, in cassa", m4v: "Congelato", m4: "Continuità tutto l'anno",
       magEye: "Magazzino virtuale", magTitle: "Quello che c’è oggi in cassa.",
       magP: "Foto reali del magazzino: tartufo nero fresco e congelato, selezionato e calibrato a Brescia. Niente stock photography — queste sono le cassette.",
-      fAll: "Tutto", fFresh: "Fresco", fFrozen: "Congelato", fWhite: "Bianchetto",
-      lotEye: "Tre selezioni", lotTitle: "Fresco, congelato, bianchetto.",
+      fAll: "Tutto", fFresh: "Fresco", fFrozen: "Congelato", fWhite: "Bianchetto", fJar: "In vasetto",
+      lotEye: "Quattro selezioni", lotTitle: "Fresco, congelato, bianchetto, in vasetto.",
       freshEye: "Tuber · fresco", freshT: "Tartufo nero fresco",
       freshP: "Selezionato, calibrato, pronto per la cucina e per il commercio. Disponibilità legata alla stagione — quello che vedete in cassa è quello che parte.",
       frozEye: "Tuber · congelato", frozT: "Tartufo nero congelato",
       frozP: "Per chi ha bisogno di continuità tutto l’anno. Stoccato e spedito da Brescia verso l’Europa e il resto del mondo.",
       whiteEye: "Tuber · bianchetto", whiteT: "Tartufo bianchetto",
       whiteP: "Selezione chiara, a lotto. Per chi cerca un tartufo più accessibile, sempre dal magazzino di Brescia.",
+      jarEye: "Tuber · in vasetto", jarT: "Crema e carpaccio",
+      jarP: "Tartufo nero in vetro: crema in olio e fette porzionate. Pronto per la cucina, tutto l’anno, dal magazzino di Brescia.",
       sedeEye: "Sede operativa · Brescia", sedeTitle: "Cella e catena del freddo.",
       sedeP: "Il magazzino da cui partono i lotti: celle refrigerate, calibro, spedizione. Tartufo fresco e congelato, sotto controllo termico.",
-      sedeTag: "Brescia · cella", sedeCap: "Dove stocchiamo il lotto.",
-      sedeCapP: "Sede operativa in provincia di Brescia. Indirizzo completo: da inserire.",
-      vidEye: "Dal magazzino", vidTitle: "Il lotto, in movimento.", vidP: "Riprese fatte in magazzino: selezione, casse, congelato. Tocca un video per avviarlo.",
+      vidEye: "Dal magazzino", vidTitle: "Il lotto, in movimento.", vidP: "Riprese fatte in magazzino: selezione, casse, vasetti. Tocca un video per avviarlo.",
       stEye: "La nostra storia", stTitle: "Anni di esperienza. Un solo prodotto, fatto bene.",
       stPull: "Non siamo un negozio. Siamo una casa di commercio: acquistiamo, selezioniamo, conserviamo, vendiamo.",
       stP1: "Italia Gourmet opera da Brescia sul tartufo nero. L’esperienza si vede nella selezione: ogni cassa viene controllata, ogni calibro dichiarato, ogni spedizione preparata per chi cucina e per chi rivende.",
@@ -548,19 +542,19 @@
       m1: "Operating base", m2v: "Worldwide", m2: "We buy and we sell", m3v: "Fresh", m3: "In season, in crate", m4v: "Frozen", m4: "Supply all year",
       magEye: "Virtual warehouse", magTitle: "What’s in the crates today.",
       magP: "Real warehouse photographs: fresh and frozen black truffle, graded in Brescia. No stock shots — these are the actual crates.",
-      fAll: "All", fFresh: "Fresh", fFrozen: "Frozen", fWhite: "Bianchetto",
-      lotEye: "Three selections", lotTitle: "Fresh, frozen, bianchetto.",
+      fAll: "All", fFresh: "Fresh", fFrozen: "Frozen", fWhite: "Bianchetto", fJar: "In jar",
+      lotEye: "Four selections", lotTitle: "Fresh, frozen, bianchetto, in jar.",
       freshEye: "Tuber · fresh", freshT: "Fresh black truffle",
       freshP: "Selected, sized, ready for the kitchen and for trade. Availability follows the season — what you see in the crate is what ships.",
       frozEye: "Tuber · frozen", frozT: "Frozen black truffle",
       frozP: "For year-round continuity. Stored and shipped from Brescia across Europe and the rest of the world.",
       whiteEye: "Tuber · bianchetto", whiteT: "Bianchetto truffle",
       whiteP: "A paler selection, sold by the lot. For those who want truffle without waiting for the black season — from the Brescia warehouse.",
+      jarEye: "Tuber · in jar", jarT: "Cream and carpaccio",
+      jarP: "Black truffle in glass: cream in oil and sliced portions. Ready for the kitchen, all year, from the Brescia warehouse.",
       sedeEye: "Operating base · Brescia", sedeTitle: "Cold room and cold chain.",
       sedeP: "The warehouse the lots leave from: refrigerated cells, grading, dispatch. Fresh and frozen truffle, under temperature control.",
-      sedeTag: "Brescia · cold room", sedeCap: "Where we hold the lot.",
-      sedeCapP: "Operating base in the province of Brescia. Full address: to be added.",
-      vidEye: "From the warehouse", vidTitle: "The lot, in motion.", vidP: "Shot in the warehouse: grading, crates, frozen stock. Tap a film to play.",
+      vidEye: "From the warehouse", vidTitle: "The lot, in motion.", vidP: "Shot in the warehouse: grading, crates, jars. Tap a film to play.",
       stEye: "Our story", stTitle: "Years of experience. One product, done properly.",
       stPull: "We are not a shop. We are a trading house: we buy, we grade, we hold, we sell.",
       stP1: "Italia Gourmet works black truffle from Brescia. Experience shows in the grading: every crate checked, every size declared, every shipment prepared for kitchens and for resellers.",
@@ -593,19 +587,19 @@
       m1: "Sede operativa", m2v: "Mundo", m2: "Compra y venta", m3v: "Fresco", m3: "De temporada, en caja", m4v: "Congelado", m4: "Continuidad todo el año",
       magEye: "Almacén virtual", magTitle: "Lo que hay hoy en caja.",
       magP: "Fotos reales del almacén: trufa negra fresca y congelada, seleccionada y calibrada en Brescia. No hay fotos de stock: estas son las cajas.",
-      fAll: "Todo", fFresh: "Fresco", fFrozen: "Congelado", fWhite: "Bianchetto",
-      lotEye: "Tres selecciones", lotTitle: "Fresco, congelado, bianchetto.",
+      fAll: "Todo", fFresh: "Fresco", fFrozen: "Congelado", fWhite: "Bianchetto", fJar: "En tarro",
+      lotEye: "Cuatro selecciones", lotTitle: "Fresco, congelado, bianchetto, en tarro.",
       freshEye: "Tuber · fresco", freshT: "Trufa negra fresca",
       freshP: "Seleccionada, calibrada, lista para la cocina y para el comercio. La disponibilidad sigue la temporada: lo que ven en caja es lo que sale.",
       frozEye: "Tuber · congelado", frozT: "Trufa negra congelada",
       frozP: "Para quien necesita continuidad todo el año. Almacenada y enviada desde Brescia a Europa y al resto del mundo.",
       whiteEye: "Tuber · bianchetto", whiteT: "Trufa bianchetto",
       whiteP: "Selección clara, por lote. Para quien busca trufa más accesible, siempre desde el almacén de Brescia.",
+      jarEye: "Tuber · en tarro", jarT: "Crema y carpaccio",
+      jarP: "Trufa negra en vidrio: crema en aceite y láminas porcionadas. Lista para la cocina, todo el año, desde Brescia.",
       sedeEye: "Sede operativa · Brescia", sedeTitle: "Cámara y cadena de frío.",
       sedeP: "El almacén del que salen los lotes: cámaras frigoríficas, calibre, envío. Trufa fresca y congelada, bajo control térmico.",
-      sedeTag: "Brescia · cámara", sedeCap: "Donde guardamos el lote.",
-      sedeCapP: "Sede operativa en la provincia de Brescia. Dirección completa: por completar.",
-      vidEye: "Desde el almacén", vidTitle: "El lote, en movimiento.", vidP: "Grabado en el almacén: selección, cajas, congelado. Toque un vídeo para reproducirlo.",
+      vidEye: "Desde el almacén", vidTitle: "El lote, en movimiento.", vidP: "Grabado en el almacén: selección, cajas, tarros. Toque un vídeo para reproducirlo.",
       stEye: "Nuestra historia", stTitle: "Años de experiencia. Un solo producto, bien hecho.",
       stPull: "No somos una tienda. Somos una casa de comercio: compramos, seleccionamos, conservamos, vendemos.",
       stP1: "Italia Gourmet trabaja la trufa negra desde Brescia. La experiencia se ve en la selección: cada caja se controla, cada calibre se declara, cada envío se prepara para quien cocina y para quien revende.",
@@ -651,10 +645,14 @@
     { src:"media/bin-lot.jpg", kind:"frozen", it:"Cassone in cella", en:"Bin in the cold room", es:"Cajón en cámara" },
     { src:"media/bin-lot-2.jpg", kind:"frozen", it:"Lotto in cassone", en:"Lot in the bin", es:"Lote en cajón" },
     { src:"media/bianchetto.jpg", kind:"white", it:"Tartufo bianchetto", en:"Bianchetto truffle", es:"Trufa bianchetto" },
-    { src:"media/sede.jpg", kind:"sede", it:"Cella frigorifera · Brescia", en:"Cold room · Brescia", es:"Cámara frigorífica · Brescia" },
+    { src:"media/carpaccio-jar.jpg", kind:"jar", it:"Carpaccio in olio · vasetto", en:"Carpaccio in oil · jar", es:"Carpaccio en aceite · tarro" },
+    { src:"media/carpaccio-jar-2.jpg", kind:"jar", it:"Fette in vasetto", en:"Slices in jar", es:"Láminas en tarro" },
+    { src:"media/crema-jar.jpg", kind:"jar", it:"Crema di tartufo · vasetto", en:"Truffle cream · jar", es:"Crema de trufa · tarro" },
+    { src:"media/crema-close.jpg", kind:"jar", it:"Crema, al dettaglio", en:"Cream, close", es:"Crema, de cerca" },
   ];
 
   const FILMS = [
+    { src:"media/video/vasetto.mp4", poster:"media/video/poster-vasetto.jpg", kind:"jar", it:"Porzionatura in vasetto", en:"Portioning into jars", es:"Porcionado en tarros", silent:true },
     { src:"media/video/magazzino-1.mp4", poster:"media/video/poster-1.jpg", kind:"frozen", it:"Lotto congelato", en:"Frozen lot", es:"Lote congelado" },
     { src:"media/video/magazzino-2.mp4", poster:"media/video/poster-2.jpg", kind:"fresh", it:"Selezione al banco", en:"Bench grading", es:"Selección en el banco" },
     { src:"media/video/magazzino-3.mp4", poster:"media/video/poster-3.jpg", kind:"fresh", it:"Pesata del lotto", en:"Weighing the lot", es:"Pesaje del lote" },
@@ -695,7 +693,7 @@
     grid.innerHTML = shots.map(s => `
       <figure class="tile" data-src="${s.src}" data-cap="${cap(s)}">
         <img src="${s.src}" alt="${cap(s)}" loading="lazy" />
-        <span class="tag ${s.kind==="frozen"?"ice":""}">${s.kind==="frozen" ? t("fFrozen") : s.kind==="white" ? t("fWhite") : s.kind==="sede" ? t("kSede") : t("fFresh")}</span>
+        <span class="tag ${s.kind==="frozen"?"ice":""}">${s.kind==="frozen" ? t("fFrozen") : s.kind==="white" ? t("fWhite") : s.kind==="jar" ? t("fJar") : t("fFresh")}</span>
         <figcaption class="cap">${cap(s)}</figcaption>
       </figure>`).join("");
     grid.querySelectorAll(".tile").forEach(tile => {
@@ -708,7 +706,7 @@
     box.innerHTML = FILMS.map((f,i) => `
       <div class="film">
         <span class="flab">${cap(f)}</span>
-        <video playsinline preload="metadata" poster="${f.poster}" src="${f.src}"></video>
+        <video playsinline ${f.silent ? "muted " : ""}preload="metadata" poster="${f.poster}" src="${f.src}"></video>
         <button class="play" type="button">${t("play")}</button>
       </div>`).join("");
     box.querySelectorAll(".film").forEach(card => {
